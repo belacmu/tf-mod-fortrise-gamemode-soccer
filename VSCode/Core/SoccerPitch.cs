@@ -219,7 +219,23 @@ namespace TFModFortRiseGameModeSoccer
 
     private static void Repaint(Level level)
     {
-      level.Tiles?.ReloadTiles();
+      ReloadTiles(level.Tiles);
+    }
+
+    /// <summary>
+    /// Retuile la carte depuis bitData : ce que faisait ReloadTiles de FortRise
+    /// (retire en 5.5.0-beta.7), LoadTiles sur le tilemap du jeu. Prives, d'ou
+    /// DynamicData.
+    /// </summary>
+    internal static void ReloadTiles(LevelTiles tiles)
+    {
+      if (tiles == null)
+      {
+        return;
+      }
+
+      using var data = DynamicData.For(tiles);
+      data.Invoke("LoadTiles", data.Get("tilemap"));
     }
 
     /// <summary>

@@ -148,10 +148,9 @@ namespace TFModFortRiseGameModeSoccer
           return;
         }
 
-        // Retuile toute la carte depuis bitData : ReloadTiles est ajoute par
-        // FortRise exactement pour ca. Une fois par manche et par but, le cout ne
-        // se voit pas.
-        tiles.ReloadTiles();
+        // Retuile toute la carte depuis bitData. Une fois par manche et par but,
+        // le cout ne se voit pas.
+        SoccerPitch.ReloadTiles(tiles);
         Logger.Info($"But {(goal.Left ? "gauche" : "droit")} : {cleared.Count} cellules creusees, "
             + $"{filled} murees derriere");
       }
